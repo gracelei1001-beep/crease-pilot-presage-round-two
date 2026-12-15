@@ -1,0 +1,16 @@
+node_modules/
+*.log
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.pem
+.env*
+*credential*
+*.key
+*.trace
+.DS_Store
+output/
+coverage/
+npm-debug.log*
+secrets/
