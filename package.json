@@ -1,0 +1,21 @@
+{
+  "name": "crease-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fold a paper glider and pilot it with one head-tilt signal from SmartSpectra.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preview": "node server.mjs --preview",
+    "demo": "node server.mjs --preview --open",
+    "launch": "node server.mjs --open",
+    "smoke": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  }
+}

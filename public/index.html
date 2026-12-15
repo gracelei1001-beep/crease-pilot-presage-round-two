@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ed"><title>Crease Pilot · Fold and fly</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/app.css">
+<link rel="preload" href="/grotesk.woff2" as="font" crossorigin>
+</head>
+<body>
+<header>
+  <div class="top">
+    <button class="wordmark" id="home" aria-label="Crease Pilot home"><img alt="" src="/mark.svg">Crease Pilot</button>
+    <nav aria-label="Activity"><button id="fold" aria-pressed="true">01 &nbsp;Fold</button><button id="fly" aria-pressed="false">02 &nbsp;Fly</button></nav>
+    <div class="actions"><button class="thin cam" id="connect"><span class="lamp"></span><span id="camText">Hands-free</span></button><button class="thin question" id="help" aria-label="Controls and help">?</button></div>
+  </div>
+</header>
+<main>
+<section class="work" aria-label="Paper glider">
+ <div class="drawing">
+   <canvas id="paper" width="1500" height="1005" aria-label="A model of the folded paper glider"></canvas>
+   <div id="scrubbox" hidden>
+     <button id="play" title="Play or pause the fold" aria-label="Play or pause animation">Pause</button>
+     <input id="scrub" aria-label="Fold position" type="range" min="0" max="1000" step="1" value="0">
+     <button id="replay" title="Replay this fold">Replay</button>
+   </div>
+   <div class="steer" hidden id="steer"><button id="left" aria-label="Steer left">←</button><button id="right" aria-label="Steer right">→</button></div>
+ </div>
+ <div class="instructions">
+   <div aria-live="polite" aria-atomic="true">
+    <div id="kicker" class="eyebrow">Paper aircraft workshop</div>
+    <h1><span id="title1">Fold it.</span><br><em id="title2">Then fly it.</em></h1>
+    <p id="hint"></p>
+   </div>
+   <div class="detail"><span id="stepIcon" aria-hidden="true">▱</span><span id="tip"></span></div>
+   <div class="buttons">
+     <button id="back" class="thin" aria-label="Previous step">←</button>
+     <button class="primary" id="next"><span id="nextText">Start folding</span><span id="arr" aria-hidden="true">→</span></button>
+   </div>
+   <div class="minihelp" id="keys">You can also use <kbd>←</kbd> <kbd>→</kbd> arrow keys</div>
+   <div class="sensor" id="sensor" hidden>
+     <div class="sensorline"><span class="lamp"></span><span id="sensorTitle">SmartSpectra</span><span id="angle"></span></div>
+     <div class="meter"><div id="needle"></div></div>
+     <div id="sensorHint" role="status"></div>
+     <div class="sensorbuttons"><button id="reset">Recenter</button><button id="tune">Adjust</button><button id="stop">Stop camera</button></div>
+   </div>
+ </div>
+</section>
+<section class="steps" aria-label="Fold index">
+ <div class="railtitle"><strong>Fold guide</strong><span class="rule"></span><span id="stepCount">6 STEPS</span></div>
+ <div id="rail"></div>
+</section>
+<footer>
+ <div><b id="stateLabel">Keyboard mode</b><span aria-hidden="true"> · </span><span id="cameraLabel">Camera off</span></div>
+ <div class="end"><button id="record" hidden>Record stage</button><button id="reduce" aria-pressed="false">Reduce motion</button><a href="/terms.html" target="_blank" rel="noreferrer">Privacy &amp; terms</a></div>
+</footer>
+<div id="notice" role="status"></div>
+</main>
+<dialog id="setup" aria-labelledby="accessHeading">
+ <form method="dialog">
+  <div class="dialogcols"><span class="eyebrow">Optional controls</span><button class="close" aria-label="Close setup">×</button></div>
+  <h2 id="accessHeading">Free your hands.</h2>
+  <p>Face forward for a second. Tilt toward one shoulder, wait for the mark, then return to center. Right advances one fold. Left goes back. In flight, steer continuously.</p>
+  <fieldset>
+    <legend>Adjustments</legend>
+    <label class="range">Tilt threshold <output id="value">10°</output><input id="sensitivity" type="range" min="6" max="18" value="10" step="1"></label>
+    <label><input type="checkbox" id="reverse"> Reverse directions for a mirrored camera</label>
+  </fieldset>
+  <div id="offHelp" hidden>This build is an offline preview. The camera is disabled. Use the arrow keys or on-screen buttons. To connect, run <code>npm start</code> in the full project.</div>
+  <div id="online">
+    <p class="small">Adults 18+ only, alone in frame. Images and facial points stay on this device. Presage receives authentication, device and usage data. Its SDK sends measurements and any prompt text for AI Insights via Anthropic. This app requests only landmarks, supplies no prompts and disables optional telemetry. No mic or camera footage. <a href="/terms.html" target="_blank" rel="noreferrer">Read data flow &amp; terms</a>.</p>
+    <div id="localkey"><label for="key">Your free SmartSpectra API key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Used only for this session">
+    </div>
+    <div class="devs"><select id="device" aria-label="Camera"><option value="">System default camera</option></select><button type="button" id="devices">List cameras</button></div>
+    <label><input id="over18" type="checkbox"> I am 18+ and the only person in view.</label>
+    <label><input id="free" type="checkbox"> I verified free credits and no paid billing. Limit this run to 3 minutes.</label>
+    <label><input id="accept" type="checkbox"> I accept the app terms and consent to camera use and the data flow above.</label>
+    <button type="button" id="goLive" class="primary" disabled>Start camera</button>
+    <div id="formStatus" role="alert"></div>
+  </div>
+  <button class="cancel" id="cancel">Continue with keyboard</button>
+ </form>
+</dialog>
+<dialog id="shortcuts" aria-labelledby="how">
+ <form method="dialog">
+  <div class="dialogcols"><span class="eyebrow">Quick guide</span><button class="close" aria-label="Close help">×</button></div>
+  <h2 id="how">How to fly</h2>
+  <p>Start with a rectangular sheet of ordinary paper. The orange stripes show you where the outer edges travel. No scissors, cuts or tape.</p>
+  <p><b>Folding</b> &nbsp; Use the arrows to change steps, Space to play or pause, and R to replay. Drag the timeline to inspect a crease. Click any card to jump to that fold.</p>
+  <p><b>Flying</b> &nbsp; Hold left or right to bank through eight rings. Release early to level out. Space pauses your flight. Missing a ring costs a point but never ends a run.</p>
+  <p><b>Camera</b> &nbsp; Use Hands-free to opt in. A short tilt and return turns one page. You can adjust the angle or reverse it. Stay within a comfortable range. Escape or switching tabs stops the camera.</p>
+  <button class="primary">Got it</button>
+ </form>
+</dialog>
+<dialog id="capture" aria-labelledby="clipTitle">
+ <form method="dialog">
+  <div class="dialogcols"><span class="eyebrow">Local video</span><button class="close" aria-label="Close recording settings">×</button></div>
+  <h2 id="clipTitle">Record the stage?</h2>
+  <p>The saved video includes the animated paper, instructions, control mode, tracking state and tilt gauge. It contains no camera frames, microphone audio, names, tabs or API key.</p>
+  <p>Stop with the recording button or after 75 seconds. A file downloads locally. Delete the file to remove it. The app never publishes it.</p>
+  <button id="startClip" type="button" class="primary">Record stage only</button>
+  <button class="cancel">Cancel</button>
+ </form>
+</dialog>
+<script type="module" src="/app.mjs"></script>
+</body></html>
